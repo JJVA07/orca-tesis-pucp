@@ -1,0 +1,11 @@
+scenario_id: lab_oficial_n10_v1
+test_type: http_load
+targets:
+  - 192.168.35.
+repetitions: 3
+pause_between_repetitions: 5
+params:
+  url: http://192.168.35.79:8081/small.html
+  requests: 10000
+  concurrency: 5
+

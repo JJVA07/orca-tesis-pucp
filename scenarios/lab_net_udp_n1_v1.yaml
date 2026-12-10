@@ -1,0 +1,11 @@
+﻿scenario_id: lab_net_udp_n1_v1
+test_type: net_test
+targets:
+  - 192.168.35.176
+repetitions: 3
+pause_between_repetitions: 5
+params:
+  server: 192.168.35.79
+  port: 5201
+  duration: 15
+  protocol: udp

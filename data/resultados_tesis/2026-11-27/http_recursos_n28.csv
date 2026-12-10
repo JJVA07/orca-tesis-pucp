@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+http_recursos_n28,http_load,1,1405.86
+http_recursos_n28,http_load,2,1432.51
+http_recursos_n28,http_load,3,1438.0800000000002

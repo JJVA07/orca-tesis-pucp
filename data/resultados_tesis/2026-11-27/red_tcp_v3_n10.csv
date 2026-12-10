@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+red_tcp_v3_n10,net_test,1,937.49
+red_tcp_v3_n10,net_test,2,935.8599999999999
+red_tcp_v3_n10,net_test,3,936.48

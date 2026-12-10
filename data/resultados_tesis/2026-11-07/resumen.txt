@@ -1,0 +1,83 @@
+Resumen generado con: python analysis/aggregate_results.py --scenario-id <id> --op-type <tipo>
+Sesión del 7 de noviembre de 2026 (28 PCs del laboratorio).
+
+=== Agregacion: lab_oficial_n5_v2 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1857.5500000000002, 1919.18, 1891.69]
+  Media:   1889.47
+  Min/Max: 1857.55 / 1919.18
+  Desv.est: 30.87  (CV: 1.63%)
+
+Percentiles agregados sobre 150000 solicitudes (todos los hosts, todas las repeticiones):
+  p50=4.848ms  p95=6.035ms  p99=7.482ms  mean=12.198ms
+
+
+=== Agregacion: lab_oficial_n10_v2 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1892.23, 1904.75, 1943.1]
+  Media:   1913.36
+  Min/Max: 1892.23 / 1943.1
+  Desv.est: 26.51  (CV: 1.39%)
+
+Percentiles agregados sobre 300000 solicitudes (todos los hosts, todas las repeticiones):
+  p50=4.917ms  p95=6.396ms  p99=1033.884ms  mean=24.604ms
+
+
+=== Agregacion: lab_oficial_n20_v2 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1893.3999999999999, 1886.47, 1798.8700000000001]
+  Media:   1859.58
+  Min/Max: 1798.87 / 1893.4
+  Desv.est: 52.69  (CV: 2.83%)
+
+Percentiles agregados sobre 600000 solicitudes (todos los hosts, todas las repeticiones):
+  p50=5.927ms  p95=9.512ms  p99=1046.953ms  mean=50.959ms
+
+
+=== Agregacion: lab_oficial_n28_v2 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1407.59, 1811.3400000000001, 1702.2499999999998]
+  Media:   1640.39
+  Min/Max: 1407.59 / 1811.34
+  Desv.est: 208.86  (CV: 12.73%)
+
+Percentiles agregados sobre 839999 solicitudes (todos los hosts, todas las repeticiones):
+  p50=6.957ms  p95=1012.193ms  p99=1061.328ms  mean=82.149ms
+
+
+=== Agregacion: lab_oficial_n28_cola256_v1 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1547.96, 1828.5299999999993, 1802.700000000001]
+  Media:   1726.4
+  Min/Max: 1547.96 / 1828.53
+  Desv.est: 155.07  (CV: 8.98%)
+
+Percentiles agregados sobre 840000 solicitudes (todos los hosts, todas las repeticiones):
+  p50=76.671ms  p95=80.863ms  p99=92.146ms  mean=81.544ms
+
+
+=== Agregacion: lab_stream_n28_v1 (stream_client) ===
+Repeticiones encontradas: 3
+
+Mbps total de streaming (cluster) por repeticion:
+  Valores: [717.193, 716.956, 716.3379999999999]
+  Media:   716.83
+  Min/Max: 716.34 / 717.19
+  Desv.est: 0.44  (CV: 0.06%)
+
+Calidad de experiencia (QoE) de streaming:
+  Sesiones de cliente: 84  con al menos un stall: 0
+  Inicio de reproduccion: media=1.214s  max=1.647s
+  Stalls totales: 0  tiempo total en stall: 0.0s  rebuffer ratio medio: 0.0
+
+

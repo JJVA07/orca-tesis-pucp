@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+red_udp10_n28,net_test,1,279.8500000000001
+red_udp10_n28,net_test,2,279.8800000000001
+red_udp10_n28,net_test,3,279.86000000000007

@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+lab_stream_n28_v1,stream_client,1,717.193
+lab_stream_n28_v1,stream_client,2,716.956
+lab_stream_n28_v1,stream_client,3,716.3379999999999

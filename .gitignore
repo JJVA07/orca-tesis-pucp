@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Secretos y certificados (nunca se publican)
+.env
+*.pem
+*.key
+api_key.txt
+API_KEYS*.txt
+orchestrator/tls/
+
+# Datos generados en cada sesión (bases, registros y exportaciones)
+*.db
+*.db-journal
+*.log
+data/results/*
+!data/results/.gitkeep
+data/lab_*/
+
+# Material de prueba pesado (video del SUT, paquetes de instalación)
+media/
+pkgbin/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

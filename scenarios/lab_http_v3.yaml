@@ -1,0 +1,11 @@
+scenario_id: lab_http_v3
+test_type: http_load
+targets:
+  - 192.168.35.156
+  - 192.168.35.157
+repetitions: 3
+pause_between_repetitions: 5
+params:
+  url: http://192.168.35.158:8081/index.html
+  requests: 3000
+  concurrency: 20

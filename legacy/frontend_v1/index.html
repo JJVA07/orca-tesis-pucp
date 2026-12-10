@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ORCA Dashboard (Discovery + WebClient)</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">ORCA</div>
+        <div>
+            <div class="title">Dashboard de Orquestación</div>
+            <div class="subtitle">Discovery automático + pruebas tipo cliente (POC)</div>
+        </div>
+    </div>
+
+    <div class="right">
+        <span class="pill" id="apiStatus">API: …</span>
+        <button class="btn" id="btnDiscover">Descubrir</button>
+        <button class="btn" id="btnRefresh">Refrescar</button>
+    </div>
+</header>
+
+<main class="grid">
+    <!-- Hosts -->
+    <section class="card">
+        <div class="cardHeader">
+            <h2>Hosts detectados</h2>
+            <div class="muted" id="discoveryInfo">Usa “Descubrir” para escanear la red y encontrar agentes.</div>
+        </div>
+
+        <div class="tableWrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Usar</th>
+                    <th>Host</th>
+                    <th>IP</th>
+                    <th>Estado</th>
+                    <th>CPU %</th>
+                    <th>RAM %</th>
+                    <th>Última lectura</th>
+                </tr>
+                </thead>
+                <tbody id="hostsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="actionsRow">
+            <div class="group">
+                <span class="label">Web Client Test</span>
+
+                <input id="webUrl" type="text" placeholder="https://example.com" value="https://example.com" class="wide" />
+
+                <input id="webRepeats" type="number" min="1" max="50" value="3" />
+                <span class="muted">repeats</span>
+
+                <input id="webTimeout" type="number" min="2" max="60" value="10" />
+                <span class="muted">timeout(s)</span>
+
+                <input id="webSleep" type="number" min="0" max="5000" value="0" />
+                <span class="muted">sleep(ms)</span>
+
+                <button class="btn primary" id="btnRunWeb">Ejecutar</button>
+            </div>
+
+            <div class="group rightAlign">
+                <button class="btn danger" id="btnRestoreAll">Restore (todos)</button>
+                <button class="btn danger" id="btnRestoreSel">Restore (selección)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Output -->
+    <section class="card">
+        <div class="cardHeader">
+            <h2>Salida</h2>
+            <div class="muted">Resultados y errores (copiable para tu informe).</div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="pretty">Vista</button>
+            <button class="tab" data-tab="raw">JSON</button>
+        </div>
+
+        <div class="output">
+            <pre id="prettyOut"></pre>
+            <pre id="rawOut" class="hidden"></pre>
+        </div>
+
+        <div class="footnote">
+            <span class="muted">API:</span> <code id="apiBase"></code>
+        </div>
+    </section>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>

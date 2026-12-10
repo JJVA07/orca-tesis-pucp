@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORCA · Panel de control</title>
+<link rel="stylesheet" href="/panel/static/style.css">
+</head>
+<body>
+
+<!-- ============ inicio de sesion ============ -->
+<div id="login" class="login hidden">
+  <form id="loginForm" class="login-box" autocomplete="off">
+    <div class="brand big"><span class="logo">◉</span> ORCA</div>
+    <p class="muted">Orquestador de pruebas de carga con computadoras del laboratorio</p>
+    <label>Usuario <input id="lgUser" value="admin" autocomplete="username" required></label>
+    <label>Contraseña <input id="lgPass" type="password" autocomplete="current-password" required></label>
+    <button class="primary big" type="submit">Ingresar</button>
+    <div id="lgErr" class="err"></div>
+    <p class="muted small">Conexión cifrada (HTTPS). Tras 5 intentos fallidos el acceso se bloquea 5 minutos.</p>
+  </form>
+</div>
+
+<header>
+  <div class="brand"><span class="logo">◉</span> ORCA <small>Pruebas de carga con las PCs del laboratorio</small></div>
+  <div class="hdr-right">
+    <span id="secState" class="pill" title="Estado de la seguridad"></span>
+    <span id="orchState" class="pill">sin conexión</span>
+    <span id="who" class="muted"></span>
+    <button id="btnLogout" class="ghost">Salir</button>
+  </div>
+</header>
+
+<main>
+<div class="guide">
+  <b>Cómo se usa:</b> ① encender el servidor de prueba → ② instalar y buscar los agentes en las PCs →
+  ③ elegir la prueba y ejecutarla → ④ ver los resultados → ⑤ al terminar, retirar los agentes.
+</div>
+
+<section id="s1">
+  <h2><span class="n">1</span> Servidor de prueba</h2>
+  <p class="help">Es el servicio que las PCs van a «estresar». Corre en esta laptop. Pulse <b>Encender todo</b> una vez al empezar.</p>
+  <div class="row">
+    <div class="card"><b>Servidor web (página y video)</b><div id="sutState" class="state">—</div><div class="muted" id="sutInfo"></div></div>
+    <div class="card"><b>Sonda (mide CPU, RAM y red del servidor)</b><div id="probeState" class="state">—</div><div class="muted" id="probeInfo"></div></div>
+    <div class="card"><b>Servidores de red iperf3</b><div id="iperfState" class="state">—</div><div class="muted" id="iperfInfo"></div></div>
+    <div class="card actions">
+      <button id="btnSutStart" class="primary">Encender todo</button>
+      <button id="btnSutStop" class="ghost">Apagar</button>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span> Computadoras (agentes)</h2>
+  <p class="help">Cada PC necesita un «agente» para recibir órdenes. Si aún no lo tiene, use <b>Instalar agentes</b>. Luego pulse <b>Buscar PCs</b> y marque las que participarán.</p>
+
+  <details class="deploy" id="deployBox">
+    <summary>Instalar agentes en las PCs</summary>
+    <div class="grid2">
+      <div>
+        <h4>PCs con Windows</h4>
+        <ol class="steps">
+          <li>En cada PC, abra <b>Windows PowerShell</b> (no CMD).</li>
+          <li>Escriba este comando corto y pulse Enter. No lleva contraseñas: la PC pide su propia clave al orquestador.</li>
+        </ol>
+        <pre id="winShort" class="cmd big">—</pre>
+        <details><summary class="muted">Comando completo (si el corto no funciona)</summary><pre id="winCmd" class="cmd">—</pre></details>
+        <div class="toolbar">
+          <button id="btnCopyWin" class="primary">Copiar comando</button>
+          <button id="btnRotate" class="ghost">Generar código nuevo</button>
+          <span id="tokInfo" class="muted"></span>
+        </div>
+      </div>
+      <div>
+        <h4>PCs con Ubuntu</h4>
+        <p class="muted">Opción 1: en la <b>Terminal</b> de cada PC escriba (pedirá la contraseña de sudo):</p>
+        <pre id="ubShort" class="cmd big">—</pre>
+        <p class="muted">Opción 2: desde aquí por SSH, sin ir PC por PC (si las PCs tienen SSH):</p>
+        <label>IPs de las PCs (separadas por coma) <textarea id="ubHosts" rows="2" placeholder="192.168.35.155,192.168.35.156"></textarea></label>
+        <div class="toolbar"><label>Usuario <input id="ubUser" value="labtel" size="10"></label>
+        <label>Contraseña <input id="ubPass" type="password" size="12" autocomplete="off"></label>
+        <button id="btnDeployUb" class="primary">Instalar en Ubuntu</button></div>
+        <div class="muted">La contraseña se usa solo durante la instalación; no se guarda.</div>
+      </div>
+    </div>
+    <pre id="deployOut" class="log hidden"></pre>
+  </details>
+
+  <div class="toolbar">
+    <label>Red del laboratorio <input id="cidr" size="18"></label>
+    <button id="btnDiscover" class="primary">Buscar PCs</button>
+    <button id="btnSelAll" class="ghost">Marcar todas</button>
+    <button id="btnSelNone" class="ghost">Ninguna</button>
+    <span id="hostSummary" class="muted"></span>
+  </div>
+  <div class="tablewrap"><table id="hosts"><thead><tr><th></th><th>#</th><th>IP</th><th>Equipo</th><th>Sistema</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span> Prueba</h2>
+  <p class="help">Elija qué probar. Los valores ya vienen listos; normalmente solo hace falta pulsar <b>Ejecutar</b>.</p>
+  <div class="grid3">
+    <label>Tipo de prueba
+      <select id="kind"><option value="http_load">Carga web (HTTP)</option><option value="stream_client">Video (streaming)</option>
+      <option value="cpu_stress">Carga de CPU de las PCs</option><option value="net_test">Red (iperf3)</option></select></label>
+    <label>Número de PCs por etapa <input id="stages" value="5,10,20,28"></label>
+    <label>Repeticiones de cada etapa <input id="reps" type="number" min="1" max="10" value="3"></label>
+  </div>
+  <p id="kindHelp" class="help"></p>
+  <details class="adv">
+    <summary>Opciones avanzadas</summary>
+    <div class="grid3">
+      <label>Nombre del escenario <input id="sid"></label>
+      <label>Pausa entre corridas (s) <input id="pause" type="number" min="0" max="120" value="5"></label>
+      <label class="chk"><input id="useProbe" type="checkbox" checked> Medir el servidor con la sonda</label>
+    </div>
+    <div id="params" class="grid3"></div>
+  </details>
+  <div class="toolbar">
+    <button id="btnRun" class="primary big">▶ Ejecutar</button>
+    <button id="btnAbort" class="danger" disabled>■ Detener</button>
+    <span id="selCount" class="muted"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="jobLine" class="muted"></div>
+  <pre id="jobLog" class="log"></pre>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span> Resultados</h2>
+  <p class="help">Cada prueba queda guardada. Pulse <b>Ver</b> para sus cifras y gráficos, o compare etapas abajo.</p>
+  <div class="toolbar"><button id="btnRefresh" class="ghost">Actualizar</button><span class="muted" id="dbName"></span></div>
+  <div class="tablewrap"><table id="scen"><thead><tr><th>Escenario</th><th>Tipo</th><th>Corridas</th><th>Fecha</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div id="sumBox" class="hidden">
+    <h3 id="sumTitle"></h3>
+    <div id="kpis" class="kpis"></div>
+    <button id="btnCsv" class="ghost">Descargar CSV</button>
+    <div id="repCharts" class="charts"></div>
+  </div>
+  <h3>Comparar por número de PCs</h3>
+  <div class="toolbar">
+    <select id="sweepSel"></select>
+    <button id="btnSweep" class="primary">Graficar</button>
+  </div>
+  <div id="sweepCharts" class="charts"></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span> Terminar la sesión de laboratorio</h2>
+  <p class="help">Apaga el agente de las PCs marcadas y borra su carpeta. Las PCs quedan como estaban: el agente no se inicia al encenderlas.</p>
+  <div class="toolbar">
+    <label class="chk"><input id="purge" type="checkbox" checked> Borrar también la carpeta del agente</label>
+    <button id="btnRetire" class="danger">Retirar agentes de las PCs marcadas</button>
+  </div>
+  <pre id="retireOut" class="log hidden"></pre>
+</section>
+</main>
+<div id="toast"></div>
+<script src="/panel/static/app.js"></script>
+</body>
+</html>

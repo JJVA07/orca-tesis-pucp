@@ -1,0 +1,156 @@
+Resumen generado con: python analysis/aggregate_results.py --scenario-id <id> --op-type <tipo>
+Sesión del 27 de noviembre de 2026 (28 PCs del laboratorio).
+
+=== Agregacion: cpu_h4_n28 (cpu_stress) ===
+Repeticiones encontradas: 3
+
+bogo-ops/s total (cluster) por repeticion:
+  Valores: [2280348333.33, 2281803333.34, 2420158333.3300004]
+  Media:   2327436666.67
+  Min/Max: 2280348333.33 / 2420158333.33
+  Desv.est: 80302614.27  (CV: 3.45%)
+
+CPU promedio de los hosts, por repeticion (no aditivo, informativo):
+  Media entre repeticiones: 15.13%  Min/Max: 15.02% / 15.24%
+
+
+=== Agregacion: cpu_h14_n28 (cpu_stress) ===
+Repeticiones encontradas: 3
+
+bogo-ops/s total (cluster) por repeticion:
+  Valores: [5445455000.01, 5546991666.67, 5802476666.67]
+  Media:   5598307777.78
+  Min/Max: 5445455000.01 / 5802476666.67
+  Desv.est: 183959574.53  (CV: 3.29%)
+
+CPU promedio de los hosts, por repeticion (no aditivo, informativo):
+  Media entre repeticiones: 47.4%  Min/Max: 47.32% / 47.51%
+
+
+=== Agregacion: cpu_h28_n28 (cpu_stress) ===
+Repeticiones encontradas: 3
+
+bogo-ops/s total (cluster) por repeticion:
+  Valores: [6055806666.67, 6156543333.34, 6314156666.67]
+  Media:   6175502222.23
+  Min/Max: 6055806666.67 / 6314156666.67
+  Desv.est: 130214285.8  (CV: 2.11%)
+
+CPU promedio de los hosts, por repeticion (no aditivo, informativo):
+  Media entre repeticiones: 77.68%  Min/Max: 77.51% / 77.9%
+
+
+=== Agregacion: red_tcp_v3_n1 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [93.61, 93.61, 93.62]
+  Media:   93.61
+  Min/Max: 93.61 / 93.62
+  Desv.est: 0.01  (CV: 0.01%)
+
+
+=== Agregacion: red_tcp_v3_n5 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [468.06000000000006, 468.20000000000005, 467.98]
+  Media:   468.08
+  Min/Max: 467.98 / 468.2
+  Desv.est: 0.11  (CV: 0.02%)
+
+
+=== Agregacion: red_tcp_v3_n10 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [937.49, 935.8599999999999, 936.48]
+  Media:   936.61
+  Min/Max: 935.86 / 937.49
+  Desv.est: 0.82  (CV: 0.09%)
+
+
+=== Agregacion: red_tcp_v3_n20 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [954.73, 951.1700000000001, 952.6999999999999]
+  Media:   952.87
+  Min/Max: 951.17 / 954.73
+  Desv.est: 1.79  (CV: 0.19%)
+
+
+=== Agregacion: red_tcp_v3_n28 (net_test) ===
+Repeticiones encontradas: 3
+Fallos de host detectados: 3
+  - run_id=ac11bb63-cb02-45bd-922b-c1e487d920c0 host=192.168.35.180: iperf3 no esta instalado en este host
+  - run_id=257fc1ff-9f6b-42b4-8f11-855b9e371f52 host=192.168.35.180: iperf3 no esta instalado en este host
+  - run_id=bb373d55-d343-4643-8f7b-2acffccd9176 host=192.168.35.180: iperf3 no esta instalado en este host
+
+Mbps total (cluster) por repeticion:
+  Valores: [965.05, 974.7500000000001, 962.7199999999999]
+  Media:   967.51
+  Min/Max: 962.72 / 974.75
+  Desv.est: 6.38  (CV: 0.66%)
+
+
+=== Agregacion: red_tcp_final_n28 (net_test) ===
+Repeticiones encontradas: 3
+Fallos de host detectados: 1
+  - run_id=1ecd6596-9e6c-4a63-a883-b556e8949162 host=192.168.35.182: iperf3 reporto error: control socket has closed unexpectedly
+
+Mbps total (cluster) por repeticion:
+  Valores: [965.99, 971.9300000000002, 964.9400000000002]
+  Media:   967.62
+  Min/Max: 964.94 / 971.93
+  Desv.est: 3.77  (CV: 0.39%)
+
+
+=== Agregacion: red_udp10_n28 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [279.8500000000001, 279.8800000000001, 279.86000000000007]
+  Media:   279.86
+  Min/Max: 279.85 / 279.88
+  Desv.est: 0.02  (CV: 0.01%)
+
+
+=== Agregacion: red_udp40_n28 (net_test) ===
+Repeticiones encontradas: 3
+
+Mbps total (cluster) por repeticion:
+  Valores: [1119.97, 1119.9, 1119.93]
+  Media:   1119.93
+  Min/Max: 1119.9 / 1119.97
+  Desv.est: 0.04  (CV: 0.0%)
+
+
+=== Agregacion: http_recursos_n28 (http_load) ===
+Repeticiones encontradas: 3
+
+RPS total (cluster) por repeticion:
+  Valores: [1405.86, 1432.51, 1438.0800000000002]
+  Media:   1425.48
+  Min/Max: 1405.86 / 1438.08
+  Desv.est: 17.22  (CV: 1.21%)
+
+Percentiles agregados sobre 168000 solicitudes (todos los hosts, todas las repeticiones):
+  p50=6.917ms  p95=1012.953ms  p99=1067.829ms  mean=88.554ms
+
+
+=== Agregacion: stream_recursos_n28 (stream_client) ===
+Repeticiones encontradas: 3
+
+Mbps total de streaming (cluster) por repeticion:
+  Valores: [721.36, 721.3850000000001, 721.1359999999999]
+  Media:   721.29
+  Min/Max: 721.14 / 721.39
+  Desv.est: 0.14  (CV: 0.02%)
+
+Calidad de experiencia (QoE) de streaming:
+  Sesiones de cliente: 84  con al menos un stall: 0
+  Inicio de reproduccion: media=1.023s  max=1.534s
+  Stalls totales: 0  tiempo total en stall: 0.0s  rebuffer ratio medio: 0.0
+
+

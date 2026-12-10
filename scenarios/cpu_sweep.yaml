@@ -1,0 +1,19 @@
+# Escenario de ejemplo: una sola corrida de carga de CPU.
+# Para un barrido completo bajo/medio/alto, crea 3 escenarios como este
+# (cpu_bajo.yaml, cpu_medio.yaml, cpu_alto.yaml) variando 'workers', o usa
+# scripts/run_cpu_stress.py que ya hace el barrido automaticamente.
+
+scenario_id: cpu_medio_v1
+test_type: cpu_stress
+
+targets:
+  - 192.168.56.101
+  - 192.168.18.245
+
+repetitions: 3
+pause_between_repetitions: 3
+
+params:
+  duration: 10
+  workers: 2
+  level: medio

@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+lab_oficial_n10_v2,http_load,1,1892.23
+lab_oficial_n10_v2,http_load,2,1904.75
+lab_oficial_n10_v2,http_load,3,1943.1

@@ -1,0 +1,21 @@
+# Escenario de ejemplo: prueba HTTP contra el SUT de laboratorio.
+# Usalo como plantilla para crear tus propios escenarios (cpu_sweep.yaml, etc).
+
+scenario_id: http_baseline_v1
+test_type: http_load   # http_load | cpu_stress
+
+# IPs de los agentes que van a participar en esta corrida.
+targets:
+  - 192.168.56.101
+  - 192.168.18.245
+
+# Cuantas veces se repite la prueba completa (para poder medir variabilidad
+# entre corridas, no solo un numero suelto).
+repetitions: 3
+pause_between_repetitions: 5
+
+# Parametros especificos de la operacion (dependen de test_type).
+params:
+  url: http://192.168.18.76:8081/
+  requests: 500
+  concurrency: 10

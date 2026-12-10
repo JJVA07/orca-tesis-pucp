@@ -1,0 +1,4 @@
+scenario_id,op_type,repeticion,throughput_total
+cpu_h28_n28,cpu_stress,1,6055806666.67
+cpu_h28_n28,cpu_stress,2,6156543333.34
+cpu_h28_n28,cpu_stress,3,6314156666.67

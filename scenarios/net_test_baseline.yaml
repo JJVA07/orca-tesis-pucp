@@ -1,0 +1,22 @@
+# Escenario de ejemplo: prueba de red (iperf3) contra un servidor central.
+# El servidor iperf3 debe estar corriendo en la maquina indicada en
+# 'params.server' ANTES de correr este escenario (ver instrucciones).
+#
+# IMPORTANTE: agrega "<server>:<port>" a ALLOWED_TARGETS de CADA agente
+# (ej. 192.168.18.76:5201), o la prueba sera rechazada con error 403.
+
+scenario_id: net_test_baseline_v1
+test_type: net_test
+
+targets:
+  - 192.168.56.101
+  - 192.168.18.245
+
+repetitions: 3
+pause_between_repetitions: 3
+
+params:
+  server: 192.168.18.76   # IP de la maquina donde corre 'iperf3 -s'
+  port: 5201
+  duration: 10
+  protocol: tcp            # tcp | udp

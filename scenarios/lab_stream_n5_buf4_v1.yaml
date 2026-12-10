@@ -1,0 +1,17 @@
+scenario_id: lab_stream_n5_buf4_v1
+test_type: stream_client
+targets:
+  - 192.168.35.156
+  - 192.168.35.157
+  - 192.168.35.158
+  - 192.168.35.159
+  - 192.168.35.160
+repetitions: 3
+pause_between_repetitions: 5
+params:
+  url: http://192.168.35.79:8081/demo_20mbps.mp4
+  duration: 30
+  bitrate_mbps: 20
+  startup_buffer_s: 2
+  rebuffer_buffer_s: 2
+  max_buffer_s: 4

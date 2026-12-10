@@ -1,0 +1,11 @@
+scenario_id: net_test_laptop_v1
+test_type: net_test
+targets:
+  - 192.168.18.245
+repetitions: 3
+pause_between_repetitions: 2
+params:
+  server: 192.168.18.76
+  port: 5202
+  duration: 10
+  protocol: tcp

@@ -1,0 +1,11 @@
+scenario_id: lab_net_n2b_v2
+test_type: net_test
+targets:
+  - 192.168.35.159
+repetitions: 3
+pause_between_repetitions: 5
+params:
+  server: 192.168.35.160
+  port: 5202
+  duration: 15
+  protocol: tcp
